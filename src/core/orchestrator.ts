@@ -307,7 +307,7 @@ function handleCancel(data: AppData, p: PendingWrite, lang: Lang): Step {
           ? `సరే, రద్దు చేశాను, ${cust.name} బాకీ ${money(cust.balance)}.`
           : lang === "en"
             ? `Cancelled, ${cust.name} stays at ${money(cust.balance)}.`
-            : `Cancel kar diya, ${cust.name} ${money(cust.balance)} hi hai.`,
+            : `रद्द कर दिया, ${cust.name} ${money(cust.balance)} ही बकाया है।`,
       tone: "ok", lang, card: { kind: "ledger", customerId: cust.id },
     };
   }

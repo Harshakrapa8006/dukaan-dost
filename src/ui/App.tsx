@@ -233,9 +233,9 @@ export function App() {
                   </div>
                 </div>
 
-                {/* demo accelerator — same pipeline */}
+                {/* demo chips — same pipeline, one tap */}
                 <div>
-                  <div className="chips-title">Demo · same pipeline, one tap</div>
+                  <div className="chips-title">Try one — same pipeline, one tap</div>
                   <div className="chips">
                     {CHIPS.map((ch) => (
                       <button
