@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dukaan Dost — design artifact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mukta:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="stage-tools">
+  <button id="themeToggle" title="Theme">◐</button>
+</div>
+
+<div class="stage">
+  <div class="phone">
+    <div class="app">
+
+      <!-- header -->
+      <div class="header">
+        <div class="brand">
+          <div class="brand-mark">दू</div>
+          <div>
+            <div class="brand-name">Dukaan Dost</div>
+            <div class="brand-sub">आपकी दुकान, आपकी आवाज़</div>
+          </div>
+        </div>
+        <div class="header-badges">
+          <div class="badge" id="stockBadge"><span class="dot"></span><span id="stockBadgeTxt">Low stock</span></div>
+          <div class="badge" id="netBadge"><span class="dot"></span>Online</div>
+        </div>
+      </div>
+
+      <!-- scroll area -->
+      <div class="scroll" id="scroll">
+
+        <!-- ============ HOME ============ -->
+        <section class="panel active home" id="panel-home">
+          <div class="mic-zone rise">
+            <div class="mic-wrap" id="micWrap">
+              <div class="mic-ring"></div>
+              <div class="mic-ring-2"></div>
+              <button class="mic-btn" id="micBtn" aria-label="Record">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="2.5" width="6" height="12" rx="3"/>
+                  <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/>
+                  <line x1="12" y1="18" x2="12" y2="21.5"/>
+                </svg>
+              </button>
+            </div>
+            <div class="mic-hint" id="micHint">Say it, shop — tap to speak<small>हिंदी · తెలుగు · English</small></div>
+          </div>
+
+          <div class="heard" id="heardBox">
+            <span class="heard-tag">Heard</span>
+            <span class="heard-text" id="heardText">—</span>
+          </div>
+
+          <div class="input-wrap">
+            <button class="dictate" id="dictate" title="Dictate (Wispr Flow / Web Speech) — types straight into the box" aria-label="Dictate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="18.5" x2="12" y2="21.5"/></svg>
+            </button>
+            <div class="input-box">
+              <input id="input" type="text" placeholder="Type, or tap mic to dictate — e.g. “Maggi ke 10 packets add kar do”" autocomplete="off" />
+              <div class="dictate-ind" id="dictateInd">Dictating…</div>
+            </div>
+            <button class="send-btn" id="sendBtn" aria-label="Send">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="21" y1="3" x2="11" y2="13"/><polygon points="21 3 14 21 11 13 3 9 21 3"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="reply" id="reply">
+            Namaste! Boliye — stock, sale, udhaar sab voice se. <span class="num">Mic</span> dabayein.
+          </div>
+
+          <div id="cardSlot"></div>
+
+          <div class="tiles rise">
+            <div class="tile">
+              <div class="k">Aaj ki bikri</div>
+              <div class="v" id="todaySales">₹0</div>
+            </div>
+            <div class="tile" id="lowTile">
+              <div class="k">Reorder zaroori</div>
+              <div class="v" id="lowCount">0</div>
+            </div>
+          </div>
+
+          <div class="chips-title">Demo — same pipeline, one tap</div>
+          <div class="chips" id="chips"></div>
+        </section>
+
+        <!-- ============ INVENTORY ============ -->
+        <section class="panel" id="panel-inventory">
+          <div class="tab-title">Inventory</div>
+          <div class="tab-sub">Live stock · 14-day velocity · reorder points</div>
+          <div class="list" id="invList"></div>
+        </section>
+
+        <!-- ============ UDHAAR ============ -->
+        <section class="panel" id="panel-udhaar">
+          <div class="tab-title">Udhaar</div>
+          <div class="tab-sub">Customer credit · outstanding · overdue flags</div>
+          <div class="list" id="udList"></div>
+        </section>
+
+        <!-- ============ ACTIVITY ============ -->
+        <section class="panel" id="panel-activity">
+          <div class="tab-title">Activity</div>
+          <div class="tab-sub">What was logged, today</div>
+          <div class="feed" id="feed"></div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section class="panel" id="panel-settings">
+          <div class="tab-title">Settings</div>
+          <div class="tab-sub">Language · voice layer · demo data</div>
+
+          <div class="set-group">
+            <div class="set-row">
+              <div>
+                <div class="l">Language</div>
+                <div class="d">Recognition + replies</div>
+              </div>
+              <div class="seg" id="langSeg">
+                <button data-l="hi" class="on maroon">hi-IN</button>
+                <button data-l="te">te-IN</button>
+                <button data-l="en">en-IN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-row" style="display:block;">
+              <div style="margin-bottom:10px;"><div class="l">Voice layer</div><div class="d">Swappable — default is Web Speech</div></div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <button class="layer-opt on" data-vl="webspeech">Web Speech <span class="tag">default</span></button>
+                <button class="layer-opt" data-vl="wispr">Wispr Flow <small>dictates into the box</small></button>
+                <button class="layer-opt" data-vl="whisper">Whisper (offline) <small>Transformers.js</small></button>
+                <button class="layer-opt" data-vl="typed">Typed <small>always on</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-row">
+              <div><div class="l">Offline mode</div><div class="d">Queue writes for later re-confirm</div></div>
+              <button class="toggle" id="offlineToggle" aria-label="Offline toggle"></button>
+            </div>
+            <div class="set-row">
+              <div><div class="l">Voice replies</div><div class="d">Speak each reply out loud</div></div>
+              <button class="toggle on" id="ttsToggle" aria-label="TTS toggle"><i></i></button>
+            </div>
+          </div>
+
+          <div class="set-group">
+            <div class="set-row danger-row">
+              <div><div class="l">Reset demo data</div><div class="d">Restore seed products & customers</div></div>
+              <button id="resetBtn" style="min-height:40px;padding:0 16px;border-radius:11px;background:var(--bad);color:#fff;font-weight:700;font-size:13px;">Reset</button>
+            </div>
+          </div>
+        </section>
+
+      </div><!-- /scroll -->
+
+      <!-- bottom nav -->
+      <nav class="nav" id="nav">
+        <div class="nav-ind" id="navInd"></div>
+        <button data-tab="home" class="on">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5a2.5 2.5 0 0 0-2.5 2.5v6A2.5 2.5 0 0 0 9 13.5h.5M15 2.5A2.5 2.5 0 0 1 17.5 5v6A2.5 2.5 0 0 1 15 13.5h-.5"/><rect x="8.5" y="13.5" width="7" height="6" rx="1.5"/></svg>
+          Dost
+        </button>
+        <button data-tab="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4-8.5 4-8.5-4ZM3.5 12l8.5 4 8.5-4M3.5 16.5l8.5 4 8.5-4"/></svg>
+          Stock
+        </button>
+        <button data-tab="udhaar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/></svg>
+          Udhaar
+        </button>
+        <button data-tab="activity">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Activity
+        </button>
+        <button data-tab="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.36.72.27 1.37 0 1.65Z"/></svg>
+          Tune
+        </button>
+      </nav>
+
+      <!-- done overlay -->
+      <div class="done" id="done">
+        <div class="dcard">
+          <svg viewBox="0 0 58 58">
+            <circle class="ck-circle" cx="29" cy="29" r="26"/>
+            <path class="ck-tick" d="M18 30 l7 7 l15 -15"/>
+          </svg>
+          <div class="dt" id="doneTitle">Done!</div>
+          <div class="ds" id="doneSub">Saved & verified</div>
+        </div>
+      </div>
+
+      <div class="toast" id="toast"></div>
+
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
