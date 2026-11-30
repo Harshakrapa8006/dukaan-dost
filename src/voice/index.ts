@@ -23,12 +23,12 @@ export { wisprLayer, attach as wisprAttach } from "./wispr";
 export { whisper, loadWhisper } from "./whisper";
 export { typed } from "./typed";
 
-/** All swappable layers, in preference order (webspeech is the default). */
-export const VOICE_LAYERS: VoiceLayer[] = [webSpeech, wisprLayer, whisper, typed];
+/** All swappable layers, in preference order (Wispr Flow is the default). */
+export const VOICE_LAYERS: VoiceLayer[] = [wisprLayer, webSpeech, whisper, typed];
 
-/** Look up a layer by name; falls back to the default (webspeech). */
+/** Look up a layer by name; falls back to the default (wispr). */
 export function getLayer(name: VoiceLayerName): VoiceLayer {
-  return VOICE_LAYERS.find((l) => l.name === name) ?? webSpeech;
+  return VOICE_LAYERS.find((l) => l.name === name) ?? wisprLayer;
 }
 
 /** The app's active-layer selector — the UI persists one of these. */

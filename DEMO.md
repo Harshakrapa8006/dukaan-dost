@@ -29,7 +29,9 @@ single exchange.
 **Option B — speak it live.** Tap the microphone and say the lines in the
 table below, in order. Dost replies in voice, and the numbers update live.
 When it asks "Haan ya Nahi?", the microphone reopens automatically so the
-answer is spoken, not tapped.
+answer is spoken, not tapped. Wispr Flow is the default layer — with the
+Wispr app running, dictate into the focused box and it sends itself; switch
+to Web Speech in Settings for in-browser mic capture (Chrome or Edge).
 
 ## The flow, line by line
 

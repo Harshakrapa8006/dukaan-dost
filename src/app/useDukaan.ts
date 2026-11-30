@@ -49,7 +49,7 @@ function init(repo: Repo): UIState {
     pending: null,
     offline: false,
     lang: "hi",
-    voiceLayer: "webspeech",
+    voiceLayer: "wispr",
     reply: { text: hello, tone: "info" },
     card: null,
     thread: [{ id: msgSeq++, role: "assistant", text: hello, tone: "info" }],

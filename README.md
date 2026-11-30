@@ -45,7 +45,7 @@ src/
     tools/     get/adjust stock, record sale, add credit, record payment, low-stock, summary
     orchestrator.ts   routes an utterance to an intent and returns the reply + next state
   data/        seed data and the localStorage repository (write + read-back verify)
-  voice/       swappable voice layers: Web Speech (default), Wispr Flow, Whisper, typed
+  voice/       swappable voice layers: Wispr Flow (default), Web Speech, Whisper, typed
   app/         useDukaan — the React glue that drives the pipeline
   ui/          screens, cards, and the conversation
 ```
@@ -54,6 +54,14 @@ Key behaviours live in `core/orchestrator.ts`. The `do`/`2` number collision and
 the 15/50 ambiguity guard live in `core/nlu/numbers.ts` and `core/nlu/parser.ts`.
 
 ## Run it
+
+With Docker (one command, no keys needed):
+
+```bash
+docker compose up  # http://localhost:3000
+```
+
+Or directly:
 
 ```bash
 npm install
@@ -72,11 +80,15 @@ The smoke test drives the orchestrator through the four acceptance scenarios
 (confirming an add reaches 34, cancelling keeps 24, a 15/50 conflict writes
 nothing, and a ₹200 credit makes the balance ₹1,400) and prints PASS/FAIL.
 
-## Web Speech
+## Voice layers
 
-Real microphone capture uses the browser Web Speech API and works best in
-Chrome and Edge. In other browsers the text input and dictation fallbacks carry
-the same pipeline, so the flow still works without the microphone.
+Wispr Flow is the default layer: it is a system-wide dictation app that types
+straight into the focused input, and while a dictation session is on, whatever
+lands in the box is sent through the same pipeline. Web Speech is the
+in-browser live-mic fallback and works best in Chrome and Edge; Whisper and
+typed input are the other options, switchable in Settings. The text input and
+dictation fallbacks carry the same pipeline in any browser, so the flow works
+without a microphone.
 
 ## Notes
 

@@ -5,6 +5,7 @@ import { CardView } from "./Cards";
 import { daysLeft, flagBalance, today } from "@/core/tools";
 import type { Lang } from "@/core/domain/types";
 import { HomeIcon, StockIcon, LedgerIcon, ClockIcon, GearIcon, MicIcon, SendIcon } from "./icons";
+import { wisprAttach } from "@/voice";
 
 function readQuery() {
   const q = new URLSearchParams(window.location.search);
@@ -59,11 +60,34 @@ export function App() {
   );
 
   // toggle the shared session (used by both mic controls)
+  const inputRef = useRef<HTMLInputElement>(null);
+  const listeningRef = useRef(listening);
+  listeningRef.current = listening;
   const toggleMic = () => {
     usedVoice.current = true;
     if (listening) micStop();
-    else micStart();
+    else {
+      micStart();
+      // Wispr dictates into the focused box — put the caret there.
+      if (d.voiceLayer === "wispr") inputRef.current?.focus();
+    }
   };
+
+  // Wispr Flow model: system dictation types into the focused input. While a
+  // dictation session is on, anything that lands in the box is sent straight
+  // through the pipeline (attach() debounces so a whole phrase arrives as one
+  // emit). Typed entry without the mic still uses Enter/Send as before.
+  useEffect(() => {
+    if (d.voiceLayer !== "wispr" || !inputRef.current) return;
+    const teardown = wisprAttach(inputRef.current, (value) => {
+      if (!listeningRef.current || !value.trim()) return;
+      setInput("");
+      setHeard(value);
+      d.say(value, "wispr");
+    });
+    return teardown;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [d.voiceLayer]);
 
   // ---- computed home metrics (from stored data) ----
   const low = useMemo(() => d.data.products.filter((p) => p.stock <= p.reorder), [d.data.products]);
@@ -92,7 +116,10 @@ export function App() {
   // "haan"/"nahi". Only if the user has actually been using voice (usedVoice),
   // so it never auto-requests the mic on a fresh page load. Taps stay as fallback.
   useEffect(() => {
-    if (d.pending && !d.speaking && usedVoice.current && !listening) micStart();
+    if (d.pending && !d.speaking && usedVoice.current && !listening) {
+      micStart();
+      if (d.voiceLayer === "wispr") inputRef.current?.focus();
+    }
   }, [d.pending?.id, d.speaking, usedVoice.current, listening, micStart]);
 
   // ?do=<command> preview: run one command so a real conversation renders in the thread.
@@ -198,6 +225,7 @@ export function App() {
                   </button>
                   <div className="input-box">
                     <input
+                      ref={inputRef}
                       value={input}
                       onChange={(e) => setInput(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && submitText()}
@@ -471,8 +499,8 @@ function SettingsPanel(props: {
   onReset: () => void;
 }) {
   const LAYERS: { id: import("@/voice").VoiceLayerName; label: string; sub: string }[] = [
-    { id: "webspeech", label: "Web Speech", sub: "default" },
-    { id: "wispr", label: "Wispr Flow", sub: "dictates into the box" },
+    { id: "wispr", label: "Wispr Flow", sub: "default" },
+    { id: "webspeech", label: "Web Speech", sub: "live mic fallback" },
     { id: "whisper", label: "Whisper (offline)", sub: "Transformers.js" },
     { id: "typed", label: "Typed", sub: "always on" },
   ];
